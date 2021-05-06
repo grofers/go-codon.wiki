@@ -43,7 +43,9 @@ on-complete:
   - task2: <%jmes expr2 %>
 ```
 
-`expr2` is evaluated only when `task1` finishes. So `expr2` can use any variable published by `task1`
+`expr2` is evaluated only when `task1` finishes. So `expr2` can use any variable published by `task1`.
+
+**Warning**: Using a variable published in `publish` phase in on-complete expressions often results in a race condition. It shouldn't be done. Any such dependent tasks may be enveloped in a task defined to be executed in `on-success` phase.
 
 ## 5. Publish Complete
 `publish-on-complete` element is processed in the last phase of the task. Here variables are published regardless of success or failure of the task's action. Its structure is similar to `publish` element.
